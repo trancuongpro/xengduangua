@@ -1,8 +1,8 @@
 # Trò Chơi Đua Ngựa Của Thùng Siêu Thị Xưa
 <br>
-![đặt cược](duangua1.jpg)
+![đặt cược](xengduangua/duangua1.jpg)
 <br>
-![cuộc đua](duangua2.jpg)
+![cược đua](xengduangua/duangua2.jpg)
 <br>
 #### Trải Nghiệm Vui Vẻ
 
