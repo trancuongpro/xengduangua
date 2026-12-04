@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Chakra Petch', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-display);
+    background-color: #0b0d12;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+}
+
+.font-arcade {
+  font-family: var(--font-display);
+}
+
+.font-arcade-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pixel-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Racetrack LED Billboard Dot-Matrix & Multi-Mode Animations */
+.led-matrix-bg {
+  background-color: #050709;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+@keyframes ledBulbEven {
+  0%, 49% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  50%, 100% {
+    opacity: 0.28;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes ledBulbOdd {
+  0%, 49% {
+    opacity: 0.28;
+    transform: scale(0.85);
+  }
+  50%, 100% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes ledMarqueeRun {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-105%);
+  }
+}
+
+@keyframes ledColorCycle {
+  0%, 100% {
+    color: #fde047;
+    text-shadow: 0 0 8px rgba(250, 204, 21, 0.85);
+  }
+  25% {
+    color: #4ade80;
+    text-shadow: 0 0 8px rgba(74, 222, 128, 0.85);
+  }
+  50% {
+    color: #fb7185;
+    text-shadow: 0 0 8px rgba(251, 113, 133, 0.85);
+  }
+  75% {
+    color: #38bdf8;
+    text-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
+  }
+}
+
+@keyframes ledSweepShine {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes ledStrobeBlink {
+  0%, 20%, 40%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  10%, 30% {
+    opacity: 0.35;
+    transform: scale(0.97);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+.animate-led-even {
+  animation: ledBulbEven 0.6s infinite steps(1);
+}
+
+.animate-led-odd {
+  animation: ledBulbOdd 0.6s infinite steps(1);
+}
+
+.animate-led-marquee {
+  animation: ledMarqueeRun 3.2s linear infinite;
+}
+
+.animate-led-colors {
+  animation: ledColorCycle 0.9s infinite steps(1);
+}
+
+.animate-led-sweep {
+  background-image: linear-gradient(
+    90deg,
+    #facc15 0%,
+    #ffffff 25%,
+    #22c55e 50%,
+    #38bdf8 75%,
+    #facc15 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ledSweepShine 1.4s linear infinite;
+}
+
+.animate-led-strobe {
+  animation: ledStrobeBlink 0.85s ease-in-out infinite;
+  color: #fde047;
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.9);
+}

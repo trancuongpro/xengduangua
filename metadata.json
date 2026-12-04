@@ -1,0 +1,6 @@
+{
+  "name": "Xèng Đua Ngựa",
+  "description": "Trò chơi Xèng Đua Ngựa phong cách máy thùng arcade 2D cổ điển KRACE 2001.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
